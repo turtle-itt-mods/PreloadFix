@@ -2,8 +2,10 @@
   "author" : "TurtleDSR",
   "name" : "Preload Fix",
   "id" : "com.turtledsr.preloadfix",
-  "version" : "1.0.1",
-  "source" : "",
+  "version" : "1.1.0",
+  "source" : "https://github.com/turtle-itt-mods/PreloadFix",
   "soft_dependencies" : [],
-  "dependencies" : []
+  "dependencies" : [
+    "com.hazelightmodding.hazelib"
+  ]
 }

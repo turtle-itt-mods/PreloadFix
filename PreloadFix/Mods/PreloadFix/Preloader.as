@@ -1,24 +1,17 @@
-import Peanuts.Audio.HazeAudioManager.AudioManagerStatics;
+import HazeLib;
 import Peanuts.Triggers.PlayerTrigger;
-//import Mods.PreloadFix.UI.TooltipManager;
 
-UPreloader GetPreloader() {
-  	return Cast<UPreloader>(Game::GetSingleton(UPreloader::StaticClass()));
-}
+class UPreloadFix : UMod {
+    default ModName = "Preload Fix";
+    default ModID = "com.turtledsr.preloadfix";
+    default Version = "1.1.0";
 
-class UPreloader : UHazeSingleton {
     private FString Level = "";
     private bool PreloadQueued = true;
 
     UFUNCTION(BlueprintOverride)
-    void Initialize() {
-    }
-
-    UFUNCTION(BlueprintOverride)
     void Tick(float DeltaTime) {
-        Level = GetCurrentLevel();
-
-        //GetTooltipManager().Tick(DeltaTime);
+        Level = HazeLib::GetCurrentLevel();
 
         if(Game::IsInLoadingScreen()) {
           QueuePreload();
@@ -28,17 +21,6 @@ class UPreloader : UHazeSingleton {
             PreloadLevel();
             PreloadQueued = false;
         }
-
-        //TArray<APlayerTrigger> T;
-        //GetAllActorsOfClass(T);
-        //for(int i = 0; i < T.Num(); i++) {
-        //    APlayerTrigger TR = T[i];
-        //    if(TR.IsOverlappingActor(Game::GetCody())) {
-        //        if(GetTooltipManager().TimeSinceLastTooltip >= .1f)
-		    //	  GetTooltipManager().DisplayMessage("Index: " + i + ", Position: " + TR.ActorLocation);
-		    //	  break;
-		    //  }
-        //}
 
         if(Level == "/Game/Maps/SnowGlobe/Town/SnowGlobe_Town_BP") {
             TArray<APlayerTrigger> Triggers;
@@ -50,7 +32,6 @@ class UPreloader : UHazeSingleton {
 			    	(Trigger.ActorLocation == FVector(-56591.313f, 54446.484f, -36863.605f) || Trigger.ActorLocation == FVector(-56591.313, 54446.484, 63136.395f)) &&
 			    	(Trigger.IsOverlappingActor(Game::GetCody()) || Trigger.IsOverlappingActor(Game::GetMay()))
 			    ) {
-			    	//GetTooltipManager().DisplayMessage("Index: " + i);
 			    	Progress::PrepareProgressPoint("/Game/Maps/SnowGlobe/Lake/Snowglobe_Lake_BP##Entry", FHazePrepareDone(), true);
 			    	break;
 			    }
@@ -89,9 +70,4 @@ class UPreloader : UHazeSingleton {
             Progress::PreloadProgressPointFromDisk("/Game/Maps/SnowGlobe/Lake/Snowglobe_Lake_BP##Entry");
         }
     }
-
-}
-
-FString GetCurrentLevel() {
-    return GetAudioManager().CurrentInLevel;
 }
