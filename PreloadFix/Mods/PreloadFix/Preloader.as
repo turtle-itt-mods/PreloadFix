@@ -1,4 +1,5 @@
 import HazeLib;
+
 import Peanuts.Triggers.PlayerTrigger;
 
 class UPreloadFix : UMod {
@@ -11,7 +12,7 @@ class UPreloadFix : UMod {
 
     UFUNCTION(BlueprintOverride)
     void Tick(float DeltaTime) {
-        Level = HazeLib::GetCurrentLevel();
+        Level = Progress::GetCurrentLevel();
 
         if(Game::IsInLoadingScreen()) {
           QueuePreload();
